@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Времена года · ИИ-обработка 4K</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0d1117; color:#e6edf3;
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
+  header.top { padding:48px 24px 28px; text-align:center;
+    background:radial-gradient(1200px 400px at 50% -100px,#1f3a5f 0%,#0d1117 70%); }
+  header.top h1 { margin:0 0 10px; font-size:34px; letter-spacing:-.5px; }
+  header.top p { margin:0; color:#9aa7b4; font-size:15px; }
+  .stats { margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .badge { background:#161b22; border:1px solid #26303a; border-radius:999px;
+            padding:6px 14px; font-size:13px; color:#8ecae6; }
+  main { max-width:1500px; margin:0 auto; padding:12px 20px 80px; }
+  .photo { margin:44px 0 0; }
+  .photo h2 { font-size:19px; margin:0 0 4px; font-weight:600; }
+  .note { margin:0 0 14px; color:#7d8996; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:1100px) { .grid { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+  .cell { margin:0; background:#161b22; border:1px solid #222b35; border-radius:14px;
+           overflow:hidden; transition:transform .18s ease, border-color .18s ease; }
+  .cell:hover { transform:translateY(-3px); border-color:#3d7ea6; }
+  .cell img { display:block; width:100%; height:auto; }
+  .cell figcaption { padding:9px 12px; font-size:13px; color:#b9c6d2; }
+  .pending .ph { aspect-ratio:3/2; display:flex; flex-direction:column; gap:6px;
+                  align-items:center; justify-content:center; color:#5d6a77;
+                  font-size:14px; text-align:center; }
+  .pending small { color:#465260; }
+  footer { text-align:center; color:#5d6a77; font-size:12px; padding:0 20px 40px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Времена года · ИИ-обработка</h1>
+  <p>15 фотографий трасс и развязок М-4 «Дон» → 4 сезона каждая, апскейл до 4K (3840 px)</p>
+  <div class="stats">
+    <span class="badge">Готово: 6 из 60</span>
+    <span class="badge">4K UHD</span>
+    <span class="badge">Фотореализм</span>
+  </div>
+</header>
+<main>
+<section class="photo">
+  <header><h2>Пешеходный мост «Корабль» над трассой</h2><p class="note">Исходник: 0_avtodorb2_1.jpg · Арки, откос, придорожное здание</p></header>
+  <div class="grid"><figure class="cell"><a href="01-overpass/winter.jpg" target="_blank"><img loading="lazy" src="01-overpass/winter.jpg" alt="Пешеходный мост «Корабль» над трассой — Зима"></a><figcaption>❄️ Зима</figcaption></figure><figure class="cell"><a href="01-overpass/spring.jpg" target="_blank"><img loading="lazy" src="01-overpass/spring.jpg" alt="Пешеходный мост «Корабль» над трассой — Весна"></a><figcaption>🌱 Весна</figcaption></figure><figure class="cell"><a href="01-overpass/summer.jpg" target="_blank"><img loading="lazy" src="01-overpass/summer.jpg" alt="Пешеходный мост «Корабль» над трассой — Лето"></a><figcaption>☀️ Лето</figcaption></figure><figure class="cell"><a href="01-overpass/autumn.jpg" target="_blank"><img loading="lazy" src="01-overpass/autumn.jpg" alt="Пешеходный мост «Корабль» над трассой — Осень"></a><figcaption>🍂 Осень</figcaption></figure></div>
+</section><section class="photo">
+  <header><h2>Аэро: развязка и элеватор</h2><p class="note">Исходник: 1314365779_vertolet_7900.jpg · Клеверный съезд, поля, комплекс элеватора</p></header>
+  <div class="grid"><figure class="cell"><a href="02-aerial-interchange/winter.jpg" target="_blank"><img loading="lazy" src="02-aerial-interchange/winter.jpg" alt="Аэро: развязка и элеватор — Зима"></a><figcaption>❄️ Зима</figcaption></figure><figure class="cell"><a href="02-aerial-interchange/spring.jpg" target="_blank"><img loading="lazy" src="02-aerial-interchange/spring.jpg" alt="Аэро: развязка и элеватор — Весна"></a><figcaption>🌱 Весна</figcaption></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Аэро: развилка с грузовой площадкой</h2><p class="note">Исходник: 78341262.jpg · Укреплённые откосы, грузовики</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Аэро: клеверная развязка в полях</h2><p class="note">Исходник: DJI_0540.jpg · Петля съезда, жёлтые поля</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Арочный мост и укреплённые откосы</h2><p class="note">Исходник: DSC06812.JPG · Лес на склоне, разметка трассы</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Петля съезда с освещением</h2><p class="note">Исходник: IMG_0906.jpg · Мачты освещения, щебёночные откосы</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Развилка на насыпи</h2><p class="note">Исходник: IMG_0909.jpg · Габионы, пашня, лесополоса</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Аэро: развязка с высоты</h2><p class="note">Исходник: IMG_5320.jpg · Съёмка через стекло вертолёта</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Мост через реку</h2><p class="note">Исходник: IMG_5416.jpg · Опоры в воде, пойменный луг</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Мост через пойму</h2><p class="note">Исходник: IMG_8825.JPG · Рукава реки, заливные луга</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Аэро: трасса в осеннем лесу</h2><p class="note">Исходник: IMG_8915-1.jpg · Сосны и золотые берёзы</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Трасса с грузовым потоком</h2><p class="note">Исходник: KMO_176839_00203_1.jpg · Стоковое фото с водяным знаком</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Прямая трасса в золотой час</h2><p class="note">Исходник: s62xgkkmy.jpg · Стоковое фото с водяным знаком</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Поворот трассы вдоль леса</h2><p class="note">Исходник: Задонск 01.jpg · Сосновый бор, дымка</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section><section class="photo">
+  <header><h2>Аэро: поля и развязка</h2><p class="note">Исходник: елец1.jpg · Лесополосы, элеватор вдали</p></header>
+  <div class="grid"><figure class="cell pending"><div class="ph">❄️<br>Зима<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🌱<br>Весна<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">☀️<br>Лето<br><small>в очереди</small></div></figure><figure class="cell pending"><div class="ph">🍂<br>Осень<br><small>в очереди</small></div></figure></div>
+</section>
+</main>
+<footer>Кадры сгенерированы ИИ по исходным фотографиям · апскейл FSRCNN ×4 и цветокоррекция</footer>
+</body>
+</html>
