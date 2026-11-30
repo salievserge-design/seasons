@@ -1,25 +1,117 @@
 {
   "seasons": [
-    {"key": "winter", "ru": "Зима", "emoji": "❄️"},
-    {"key": "spring", "ru": "Весна", "emoji": "🌱"},
-    {"key": "summer", "ru": "Лето", "emoji": "☀️"},
-    {"key": "autumn", "ru": "Осень", "emoji": "🍂"}
+    {
+      "key": "winter",
+      "ru": "Зима",
+      "emoji": "❄️"
+    },
+    {
+      "key": "spring",
+      "ru": "Весна",
+      "emoji": "🌱"
+    },
+    {
+      "key": "summer",
+      "ru": "Лето",
+      "emoji": "☀️"
+    },
+    {
+      "key": "autumn",
+      "ru": "Осень",
+      "emoji": "🍂"
+    }
   ],
   "photos": [
-    {"slug": "01-overpass", "source": "0_avtodorb2_1.jpg", "title": "Пешеходный мост «Корабль» над трассой", "note": "Арки, откос, придорожное здание"},
-    {"slug": "02-aerial-interchange", "source": "1314365779_vertolet_7900.jpg", "title": "Аэро: развязка и элеватор", "note": "Клеверный съезд, поля, комплекс элеватора"},
-    {"slug": "03-aerial-junction", "source": "78341262.jpg", "title": "Аэро: развилка с грузовой площадкой", "note": "Укреплённые откосы, грузовики"},
-    {"slug": "04-aerial-cloverleaf", "source": "DJI_0540.jpg", "title": "Аэро: клеверная развязка в полях", "note": "Петля съезда, жёлтые поля"},
-    {"slug": "05-overpass-slopes", "source": "DSC06812.JPG", "title": "Арочный мост и укреплённые откосы", "note": "Лес на склоне, разметка трассы"},
-    {"slug": "06-highway-curve", "source": "IMG_0906.jpg", "title": "Петля съезда с освещением", "note": "Мачты освещения, щебёночные откосы"},
-    {"slug": "07-highway-fork", "source": "IMG_0909.jpg", "title": "Развилка на насыпи", "note": "Габионы, пашня, лесополоса"},
-    {"slug": "08-aerial-interchange2", "source": "IMG_5320.jpg", "title": "Аэро: развязка с высоты", "note": "Съёмка через стекло вертолёта"},
-    {"slug": "09-bridge-river", "source": "IMG_5416.jpg", "title": "Мост через реку", "note": "Опоры в воде, пойменный луг"},
-    {"slug": "10-bridge-floodplain", "source": "IMG_8825.JPG", "title": "Мост через пойму", "note": "Рукава реки, заливные луга"},
-    {"slug": "11-aerial-autumn-forest", "source": "IMG_8915-1.jpg", "title": "Аэро: трасса в осеннем лесу", "note": "Сосны и золотые берёзы"},
-    {"slug": "12-highway-traffic", "source": "KMO_176839_00203_1.jpg", "title": "Трасса с грузовым потоком", "note": "Стоковое фото с водяным знаком"},
-    {"slug": "13-highway-goldenhour", "source": "s62xgkkmy.jpg", "title": "Прямая трасса в золотой час", "note": "Стоковое фото с водяным знаком"},
-    {"slug": "14-highway-forest-curve", "source": "Задонск 01.jpg", "title": "Поворот трассы вдоль леса", "note": "Сосновый бор, дымка"},
-    {"slug": "15-aerial-fields", "source": "елец1.jpg", "title": "Аэро: поля и развязка", "note": "Лесополосы, элеватор вдали"}
+    {
+      "slug": "01-overpass",
+      "source": "0_avtodorb2_1.jpg",
+      "title": "Пешеходный мост «Корабль» над трассой",
+      "note": "Арки, откос, придорожное здание"
+    },
+    {
+      "slug": "02-aerial-interchange",
+      "source": "1314365779_vertolet_7900.jpg",
+      "title": "Аэро: развязка и элеватор",
+      "note": "Клеверный съезд, поля, комплекс элеватора"
+    },
+    {
+      "slug": "03-aerial-junction",
+      "source": "78341262.jpg",
+      "title": "Аэро: развилка с грузовой площадкой",
+      "note": "Укреплённые откосы, грузовики"
+    },
+    {
+      "slug": "04-aerial-cloverleaf",
+      "source": "DJI_0540.jpg",
+      "title": "Аэро: клеверная развязка в полях",
+      "note": "Петля съезда, жёлтые поля"
+    },
+    {
+      "slug": "05-overpass-slopes",
+      "source": "DSC06812.JPG",
+      "title": "Арочный мост и укреплённые откосы",
+      "note": "Лес на склоне, разметка трассы"
+    },
+    {
+      "slug": "06-highway-curve",
+      "source": "IMG_0906.jpg",
+      "title": "Петля съезда с освещением",
+      "note": "Мачты освещения, щебёночные откосы"
+    },
+    {
+      "slug": "07-highway-fork",
+      "source": "IMG_0909.jpg",
+      "title": "Развилка на насыпи",
+      "note": "Габионы, пашня, лесополоса"
+    },
+    {
+      "slug": "08-aerial-interchange2",
+      "source": "IMG_5320.jpg",
+      "title": "Аэро: развязка с высоты",
+      "note": "Съёмка через стекло вертолёта"
+    },
+    {
+      "slug": "09-bridge-river",
+      "source": "IMG_5416.jpg",
+      "title": "Мост через реку",
+      "note": "Опоры в воде, пойменный луг"
+    },
+    {
+      "slug": "10-bridge-floodplain",
+      "source": "IMG_8825.JPG",
+      "title": "Мост через пойму",
+      "note": "Рукава реки, заливные луга"
+    },
+    {
+      "slug": "11-aerial-autumn-forest",
+      "source": "IMG_8915-1.jpg",
+      "title": "Аэро: трасса в осеннем лесу",
+      "note": "Сосны и золотые берёзы"
+    },
+    {
+      "slug": "12-highway-traffic",
+      "source": "KMO_176839_00203_1.jpg",
+      "title": "Трасса с грузовым потоком",
+      "note": "Стоковое фото с водяными знаками Kommersant — пропущено по решению заказчика",
+      "skip": true
+    },
+    {
+      "slug": "13-highway-goldenhour",
+      "source": "s62xgkkmy.jpg",
+      "title": "Прямая трасса в золотой час",
+      "note": "Стоковое фото; водяных знаков не обнаружено"
+    },
+    {
+      "slug": "14-highway-forest-curve",
+      "source": "Задонск 01.jpg",
+      "title": "Поворот трассы вдоль леса",
+      "note": "Сосновый бор, дымка"
+    },
+    {
+      "slug": "15-aerial-fields",
+      "source": "елец1.jpg",
+      "title": "Аэро: поля и развязка",
+      "note": "Лесополосы, элеватор вдали"
+    }
   ]
 }
