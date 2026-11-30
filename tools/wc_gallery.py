@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Галерея акварельного набора watercolor_out: 4 колонки (сезоны), прогресс N/56."""
+import os, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "watercolor_out")
+SEASONS = ["Зима", "Весна", "Лето", "Осень"]
+TOTAL = 56
+
+slugs = sorted({os.path.basename(p) for p in glob.glob(os.path.join(OUT, "*", "*.jpg"))})
+have = sum(1 for s in SEASONS for sl in glob.glob(os.path.join(OUT, s, "*.jpg")))
+ids = sorted({os.path.basename(p).split("-")[0] for p in
+              glob.glob(os.path.join(ROOT, "seasons_output", "*", "*.jpg"))}, key=int)
+
+cards = []
+for sl in ids:
+    slug = next((f for f in slugs if f.startswith(sl + "-")), None)
+    if not slug:
+        continue
+    cells = []
+    for s in SEASONS:
+        f = os.path.join(OUT, s, slug)
+        rel = s + "/" + slug
+        if os.path.exists(f):
+            cells.append(f'<a class="cell" href="{rel}" target="_blank"><img src="{rel}" alt="{s}" loading="lazy"></a>')
+        else:
+            cells.append('<div class="cell empty">в работе</div>')
+    cards.append(f'<section class="row"><h2>{slug}</h2><div class="grid">{"".join(cells)}</div></section>')
+
+html = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Акварель — набор</title>
+<style>
+ :root {{ color-scheme: dark; }} * {{ box-sizing: border-box; }}
+ body {{ margin:0; background:#0f1115; color:#e8e8ee; font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; }}
+ header {{ padding:30px 26px 16px; border-bottom:1px solid #232733; }}
+ h1 {{ margin:0 0 6px; font-size:23px; }}
+ .sub {{ color:#98a0b3; margin:0; }}
+ .badge {{ display:inline-block; margin-top:10px; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600;
+          background:#12301f; border:1px solid #2f6b43; color:#9ff0bb; }}
+ main {{ padding:22px 26px 70px; }}
+ .row {{ margin-bottom:26px; }}
+ .row h2 {{ font-size:14px; font-weight:600; color:#8e97ab; margin:0 0 8px; letter-spacing:.02em; }}
+ .grid {{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }}
+ .cell {{ display:block; border-radius:10px; overflow:hidden; background:#161a22; border:1px solid #232733; }}
+ .cell img {{ display:block; width:100%; height:auto; }}
+ .empty {{ display:flex; align-items:center; justify-content:center; min-height:150px; color:#5c6478; font-size:13px; border-style:dashed; }}
+ @media (max-width:760px) {{ .grid {{ grid-template-columns:repeat(2,1fr); }} }}
+</style></head><body>
+<header><h1>Акварель — классическая английская техника</h1>
+<p class="sub">14 объектов × 4 сезона. Колонки: Зима · Весна · Лето · Осень</p>
+<span class="badge">Готово: {have} из {TOTAL}</span></header>
+<main>{"".join(cards)}</main></body></html>'''
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
+print(f"watercolor_out/index.html: готово {have}/{TOTAL}")

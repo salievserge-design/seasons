@@ -4,3 +4,7 @@ _raw/
 __pycache__/
 seasons_4k.zip
 seasons_output/seasons_4k.zip
+
+# акварель: генерации
+_raw/wc_src/
+_raw/wc_refs/
