@@ -2,26 +2,40 @@
 """
 Постобработка и апскейл сезонных изображений до 4K (3840 px по длинной стороне).
 
+Раскладка результата — по папкам сезонов:
+    seasons_output/Зима/<slug>.jpg
+    seasons_output/Весна/<slug>.jpg
+    seasons_output/Лето/<slug>.jpg
+    seasons_output/Осень/<slug>.jpg
+
 Пайплайн:
   1) лёгкая киношная цветокоррекция (насыщенность/контраст/микроконтраст) без артефактов;
   2) апскейл нейросетью FSRCNN_x4 (OpenCV dnn_superres) — резкость вместо «мыла»;
   3) приведение к 4K (Lanczos) и сохранение JPEG высокого качества.
 
 Использование:
-    python3 tools/upscale_4k.py _raw/01-overpass__winter.jpg seasons_output/01-overpass/winter.jpg
-    python3 tools/upscale_4k.py --all
+    python3 tools/upscale_4k.py --all              # всё, что есть в _raw
+    python3 tools/upscale_4k.py --all --replace    # очистить папки сезонов и собрать заново
+    python3 tools/upscale_4k.py in.jpg out.jpg
 """
 import os
 import sys
 import glob
+import shutil
 import cv2
 import numpy as np
 
 MODEL = "/home/user/models/FSRCNN_x4.pb"
-LONG_EDGE = 3840          # 4K UHD по длинной стороне
+LONG_EDGE = 3840
 JPEG_QUALITY = 87
-RAW_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_raw")
-OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "seasons_output")
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW_DIR = os.path.join(ROOT, "_raw")
+OUT_DIR = os.path.join(ROOT, "seasons_output")
+
+# ключ сезона в имени файла -> папка
+SEASON_DIR = {"winter": "Зима", "spring": "Весна", "summer": "Лето", "autumn": "Осень"}
+SEASON_ORDER = ["Зима", "Весна", "Лето", "Осень"]
 
 _sr = None
 
@@ -37,7 +51,6 @@ def get_sr():
 
 def grade(img: np.ndarray) -> np.ndarray:
     """Мягкая красочная обработка: насыщенность в LAB, локальный контраст, лёгкий S-контраст."""
-    # контраст + насыщенность в LAB (насыщенность трогаем аккуратно, чтобы не «пластилинить»)
     lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
     l, a, b = cv2.split(lab)
     a = cv2.addWeighted(a, 1.05, np.full_like(a, 128), -0.05, 0)
@@ -45,13 +58,10 @@ def grade(img: np.ndarray) -> np.ndarray:
     l = cv2.createCLAHE(clipLimit=1.15, tileGridSize=(8, 8)).apply(l)
     img = cv2.cvtColor(cv2.merge([l, a, b]), cv2.COLOR_LAB2BGR)
 
-    # микроконтраст (unsharp mask) — деликатно
     blur = cv2.GaussianBlur(img, (0, 0), 1.8)
     img = cv2.addWeighted(img, 1.12, blur, -0.12, 0)
 
-    # лёгкая S-кривая по яркости
-    f = img.astype(np.float32) / 255.0
-    f = np.clip(f, 0, 1)
+    f = np.clip(img.astype(np.float32) / 255.0, 0, 1)
     f = f * f * (3.0 - 2.0 * f) * 0.35 + f * 0.65
     return np.clip(f * 255.0, 0, 255).astype(np.uint8)
 
@@ -78,22 +88,34 @@ def process(src: str, dst: str) -> None:
                                 cv2.IMWRITE_JPEG_OPTIMIZE, 1])
     if not ok:
         raise SystemExit(f"не записалось: {dst}")
-    print(f"{os.path.basename(src)} -> {dst}  {out.shape[1]}x{out.shape[0]}  "
-          f"{os.path.getsize(dst) / 1e6:.2f} MB")
+    print(f"{os.path.basename(src)} -> {os.path.relpath(dst, ROOT)}  "
+          f"{out.shape[1]}x{out.shape[0]}  {os.path.getsize(dst) / 1e6:.2f} MB")
 
 
-def process_all() -> None:
-    files = sorted(glob.glob(os.path.join(RAW_DIR, "*.jpg")))
-    for f in files:
+def process_all(replace=False):
+    if replace:
+        for d in SEASON_DIR.values():
+            p = os.path.join(OUT_DIR, d)
+            if os.path.isdir(p):
+                shutil.rmtree(p)
+    for f in sorted(glob.glob(os.path.join(RAW_DIR, "*.jpg"))):
         base = os.path.basename(f)[:-4]
-        group, season = base.split("__")
-        process(f, os.path.join(OUT_DIR, group, f"{season}.jpg"))
+        if "__" not in base:
+            continue
+        slug, season = base.rsplit("__", 1)
+        folder = SEASON_DIR.get(season)
+        if folder is None:
+            print(f"пропуск (неизвестный сезон): {base}")
+            continue
+        process(f, os.path.join(OUT_DIR, folder, f"{slug}.jpg"))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 2 and sys.argv[1] == "--all":
-        process_all()
-    elif len(sys.argv) == 3:
-        process(sys.argv[1], sys.argv[2])
+    args = [a for a in sys.argv[1:] if a != "--replace"]
+    replace = "--replace" in sys.argv
+    if args and args[0] == "--all":
+        process_all(replace=replace)
+    elif len(args) == 2:
+        process(args[0], args[1])
     else:
         raise SystemExit(__doc__)

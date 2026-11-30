@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
-"""Генерирует seasons_output/index.html — галерею 15 фото × 4 сезона."""
+"""
+Генерирует seasons_output/index.html — галерею 15 фото × 4 сезона.
+
+Файлы лежат по папкам сезонов: seasons_output/<Зима|Весна|Лето|Осень>/<slug>.jpg
+В галерее для каждого фото показываются 4 сезона; отсутствующие помечаются «в очереди».
+"""
 import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "seasons_output")
+SEASON_DIR = {"winter": "Зима", "spring": "Весна", "summer": "Лето", "autumn": "Осень"}
 
 data = json.load(open(os.path.join(ROOT, "photos.json"), encoding="utf-8"))
 seasons = data["seasons"]
 
-cards = []
-done = 0
-total = 0
+cards, done, total = [], 0, 0
 for p in data["photos"]:
+    if p.get("skip"):
+        continue
     cells = []
     for s in seasons:
         total += 1
-        rel = f"{p['slug']}/{s['key']}.jpg"
-        if os.path.exists(os.path.join(OUT, rel)):
+        folder = SEASON_DIR[s["key"]]
+        rel = f"{folder}/{p['slug']}.jpg"
+        if os.path.exists(os.path.join(OUT, folder, p["slug"] + ".jpg")):
             done += 1
             cells.append(
                 f'<figure class="cell"><a href="{rel}" target="_blank">'
@@ -31,6 +38,9 @@ for p in data["photos"]:
   <header><h2>{p["title"]}</h2><p class="note">Исходник: {p["source"]} · {p["note"]}</p></header>
   <div class="grid">{"".join(cells)}</div>
 </section>''')
+
+season_links = "".join(
+    f'<a class="badge" href="{SEASON_DIR[s["key"]]}/">{s["emoji"]} {s["ru"]}</a>' for s in seasons)
 
 html = f'''<!doctype html>
 <html lang="ru">
@@ -49,7 +59,8 @@ html = f'''<!doctype html>
   header.top p {{ margin:0; color:#9aa7b4; font-size:15px; }}
   .stats {{ margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }}
   .badge {{ background:#161b22; border:1px solid #26303a; border-radius:999px;
-            padding:6px 14px; font-size:13px; color:#8ecae6; }}
+            padding:6px 14px; font-size:13px; color:#8ecae6; text-decoration:none; }}
+  a.badge:hover {{ border-color:#3d7ea6; color:#c8e9f7; }}
   main {{ max-width:1500px; margin:0 auto; padding:12px 20px 80px; }}
   .photo {{ margin:44px 0 0; }}
   .photo h2 {{ font-size:19px; margin:0 0 4px; font-weight:600; }}
@@ -76,13 +87,14 @@ html = f'''<!doctype html>
   <div class="stats">
     <span class="badge">Готово: {done} из {total}</span>
     <span class="badge">4K UHD</span>
-    <span class="badge">Фотореализм</span>
+    {season_links}
   </div>
 </header>
 <main>
 {"".join(cards)}
 </main>
-<footer>Кадры сгенерированы ИИ по исходным фотографиям · апскейл FSRCNN ×4 и цветокоррекция</footer>
+<footer>Кадры сгенерированы ИИ по исходным фотографиям · апскейл FSRCNN ×4 и цветокоррекция ·
+файлы разложены по папкам сезонов</footer>
 </body>
 </html>'''
 
