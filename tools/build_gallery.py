@@ -61,6 +61,8 @@ html = f'''<!doctype html>
   .badge {{ background:#161b22; border:1px solid #26303a; border-radius:999px;
             padding:6px 14px; font-size:13px; color:#8ecae6; text-decoration:none; }}
   a.badge.dl {{ background:#12301f; border-color:#2f6b43; color:#9ff0bb; font-weight:600; }}
+  a.badge.dl2 {{ background:#1b2438; border-color:#3d5580; color:#a9c8f5; font-weight:600; }}
+  a.badge.dl2:hover {{ background:#243052; border-color:#4f6ea8; }}
   a.badge.dl:hover {{ background:#1a4630; border-color:#43a06a; }}
   a.badge:hover {{ border-color:#3d7ea6; color:#c8e9f7; }}
   main {{ max-width:1500px; margin:0 auto; padding:12px 20px 80px; }}
@@ -89,7 +91,8 @@ html = f'''<!doctype html>
   <div class="stats">
     <span class="badge">Готово: {done} из {total}</span>
     <span class="badge">4K UHD</span>
-    <a class="badge dl" href="seasons_4k.zip" download>⬇️ Скачать всё (ZIP)</a>
+    <a class="badge dl" href="seasons_4k.zip" download>⬇️ Скачать 4K (ZIP)</a>
+    <a class="badge dl2" href="seasons_preview.zip" download>⬇️ Лёгкая версия 1920px (ZIP)</a>
     {season_links}
   </div>
 </header>

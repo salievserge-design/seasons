@@ -27,7 +27,7 @@ import numpy as np
 
 MODEL = "/home/user/models/FSRCNN_x4.pb"
 LONG_EDGE = 3840
-JPEG_QUALITY = 87
+JPEG_QUALITY = 92
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(ROOT, "_raw")
@@ -55,11 +55,11 @@ def grade(img: np.ndarray) -> np.ndarray:
     l, a, b = cv2.split(lab)
     a = cv2.addWeighted(a, 1.05, np.full_like(a, 128), -0.05, 0)
     b = cv2.addWeighted(b, 1.05, np.full_like(b, 128), -0.05, 0)
-    l = cv2.createCLAHE(clipLimit=1.15, tileGridSize=(8, 8)).apply(l)
+    l = cv2.createCLAHE(clipLimit=1.0, tileGridSize=(16, 16)).apply(l)
     img = cv2.cvtColor(cv2.merge([l, a, b]), cv2.COLOR_LAB2BGR)
 
-    blur = cv2.GaussianBlur(img, (0, 0), 1.8)
-    img = cv2.addWeighted(img, 1.12, blur, -0.12, 0)
+    blur = cv2.GaussianBlur(img, (0, 0), 1.6)
+    img = cv2.addWeighted(img, 1.06, blur, -0.06, 0)
 
     f = np.clip(img.astype(np.float32) / 255.0, 0, 1)
     f = f * f * (3.0 - 2.0 * f) * 0.35 + f * 0.65
@@ -73,7 +73,7 @@ def to_4k(img: np.ndarray) -> np.ndarray:
         h, w = img.shape[:2]
     scale = LONG_EDGE / max(h, w)
     if abs(scale - 1.0) > 0.01:
-        interp = cv2.INTER_LANCZOS4 if scale < 1 else cv2.INTER_CUBIC
+        interp = cv2.INTER_AREA if scale < 1 else cv2.INTER_CUBIC
         img = cv2.resize(img, (round(w * scale), round(h * scale)), interpolation=interp)
     return img
 
@@ -85,7 +85,7 @@ def process(src: str, dst: str) -> None:
     out = to_4k(grade(img))
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     ok = cv2.imwrite(dst, out, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY,
-                                cv2.IMWRITE_JPEG_OPTIMIZE, 1])
+                                cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
     if not ok:
         raise SystemExit(f"не записалось: {dst}")
     print(f"{os.path.basename(src)} -> {os.path.relpath(dst, ROOT)}  "
