@@ -5,12 +5,16 @@ import os, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "watercolor_out")
 SEASONS = ["Зима", "Весна", "Лето", "Осень"]
-TOTAL = 56
+IDS = ["01-overpass","02-aerial-interchange","03-aerial-junction","04-aerial-cloverleaf",
+       "05-overpass-slopes","06-highway-curve","07-highway-fork","08-aerial-interchange2",
+       "09-bridge-river","10-bridge-floodplain","11-aerial-autumn-forest",
+       "13-highway-goldenhour","14-highway-forest-curve","15-aerial-fields",
+       "16-highway-night-lights","17-voronezh-arch"]
+TOTAL = len(IDS) * 4
 
 slugs = sorted({os.path.basename(p) for p in glob.glob(os.path.join(OUT, "*", "*.jpg"))})
 have = sum(1 for s in SEASONS for sl in glob.glob(os.path.join(OUT, s, "*.jpg")))
-ids = sorted({os.path.basename(p).split("-")[0] for p in
-              glob.glob(os.path.join(ROOT, "seasons_output", "*", "*.jpg"))}, key=int)
+ids = [i for i in IDS]
 
 cards = []
 for sl in ids:
@@ -47,7 +51,7 @@ html = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
  @media (max-width:760px) {{ .grid {{ grid-template-columns:repeat(2,1fr); }} }}
 </style></head><body>
 <header><h1>Акварель — классическая английская техника</h1>
-<p class="sub">14 объектов × 4 сезона. Колонки: Зима · Весна · Лето · Осень</p>
+<p class="sub">16 объектов × 4 сезона. Колонки: Зима · Весна · Лето · Осень</p>
 <span class="badge">Готово: {have} из {TOTAL}</span></header>
 <main>{"".join(cards)}</main></body></html>'''
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
