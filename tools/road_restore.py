@@ -24,6 +24,9 @@ import sys
 import cv2
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from upscale_4k import get_sr  # нейросетевой апскейлер FSRCNN x4
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "_raw")
 OUT = os.path.join(ROOT, "seasons_output")
@@ -98,10 +101,16 @@ def restore(slug, source_name, dry=False):
         var = cv2.imread(p, cv2.IMREAD_COLOR)
         vh, vw = var.shape[:2]
         if (vh, vw) != (H, W):
-            src_v = cv2.resize(src, (vw, vh), interpolation=cv2.INTER_LANCZOS4)
+            # резкий исходник того же размера, что и вариант: апскейл нейросетью,
+            # чтобы вставка дороги не была мыльной (никаких «лоскутов»)
+            src_v = get_sr().upsample(src)
+            if src_v.shape[:2] != (vh, vw):
+                src_v = cv2.resize(src_v, (vw, vh), interpolation=cv2.INTER_AREA)
             feather_v = cv2.resize(feather, (vw, vh), interpolation=cv2.INTER_LINEAR)
         else:
             src_v, feather_v = src, feather
+        # шов делаем мягче, но узким: резкость сохраняется
+        feather_v = cv2.GaussianBlur(feather_v, (0, 0), 2.2)
         f = feather_v[:, :, None]
         merged = (src_v.astype(np.float32) * f + var.astype(np.float32) * (1 - f))
         cv2.imwrite(p, np.clip(merged, 0, 255).astype(np.uint8),
