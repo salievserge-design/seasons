@@ -1,0 +1,338 @@
+[
+  {
+    "slug": "01-overpass",
+    "season": "Зима",
+    "ncc": 0.6561133861541748,
+    "road_diff": 0.06920409947633743
+  },
+  {
+    "slug": "01-overpass",
+    "season": "Весна",
+    "ncc": 0.827761709690094,
+    "road_diff": 0.03252115845680237
+  },
+  {
+    "slug": "01-overpass",
+    "season": "Лето",
+    "ncc": 0.6550881862640381,
+    "road_diff": 0.07558919489383698
+  },
+  {
+    "slug": "01-overpass",
+    "season": "Осень",
+    "ncc": 0.7512964606285095,
+    "road_diff": 0.0375162772834301
+  },
+  {
+    "slug": "02-aerial-interchange",
+    "season": "Зима",
+    "ncc": 0.6216058135032654,
+    "road_diff": 0.21724121272563934
+  },
+  {
+    "slug": "02-aerial-interchange",
+    "season": "Весна",
+    "ncc": 0.8285486102104187,
+    "road_diff": 0.13392415642738342
+  },
+  {
+    "slug": "02-aerial-interchange",
+    "season": "Лето",
+    "ncc": 0.7855852842330933,
+    "road_diff": 0.16725586354732513
+  },
+  {
+    "slug": "02-aerial-interchange",
+    "season": "Осень",
+    "ncc": 0.5510594248771667,
+    "road_diff": 0.14547689259052277
+  },
+  {
+    "slug": "03-aerial-junction",
+    "season": "Зима",
+    "ncc": 0.5041322112083435,
+    "road_diff": 0.3078548312187195
+  },
+  {
+    "slug": "03-aerial-junction",
+    "season": "Весна",
+    "ncc": 0.6683902144432068,
+    "road_diff": 0.1786002665758133
+  },
+  {
+    "slug": "03-aerial-junction",
+    "season": "Лето",
+    "ncc": 0.5014588236808777,
+    "road_diff": 0.2753613293170929
+  },
+  {
+    "slug": "03-aerial-junction",
+    "season": "Осень",
+    "ncc": 0.652647078037262,
+    "road_diff": 0.3086393177509308
+  },
+  {
+    "slug": "04-aerial-cloverleaf",
+    "season": "Зима",
+    "ncc": 0.6460480093955994,
+    "road_diff": 0.056497395038604736
+  },
+  {
+    "slug": "04-aerial-cloverleaf",
+    "season": "Весна",
+    "ncc": 0.5868847370147705,
+    "road_diff": 0.038294270634651184
+  },
+  {
+    "slug": "04-aerial-cloverleaf",
+    "season": "Лето",
+    "ncc": 0.5536268353462219,
+    "road_diff": 0.030472004786133766
+  },
+  {
+    "slug": "04-aerial-cloverleaf",
+    "season": "Осень",
+    "ncc": 0.5508683919906616,
+    "road_diff": 0.038154296576976776
+  },
+  {
+    "slug": "05-overpass-slopes",
+    "season": "Зима",
+    "ncc": 0.7030928134918213,
+    "road_diff": 0.048548176884651184
+  },
+  {
+    "slug": "05-overpass-slopes",
+    "season": "Весна",
+    "ncc": 0.7196256518363953,
+    "road_diff": 0.04513183608651161
+  },
+  {
+    "slug": "05-overpass-slopes",
+    "season": "Лето",
+    "ncc": 0.638249933719635,
+    "road_diff": 0.04693847522139549
+  },
+  {
+    "slug": "05-overpass-slopes",
+    "season": "Осень",
+    "ncc": 0.6200776100158691,
+    "road_diff": 0.04670247435569763
+  },
+  {
+    "slug": "06-highway-curve",
+    "season": "Зима",
+    "ncc": 0.8830773830413818,
+    "road_diff": 0.03408528491854668
+  },
+  {
+    "slug": "06-highway-curve",
+    "season": "Весна",
+    "ncc": 0.7832076549530029,
+    "road_diff": 0.03915690258145332
+  },
+  {
+    "slug": "06-highway-curve",
+    "season": "Лето",
+    "ncc": 0.8125132322311401,
+    "road_diff": 0.03219238296151161
+  },
+  {
+    "slug": "06-highway-curve",
+    "season": "Осень",
+    "ncc": 0.7642558813095093,
+    "road_diff": 0.03155273571610451
+  },
+  {
+    "slug": "07-highway-fork",
+    "season": "Зима",
+    "ncc": 0.7453665733337402,
+    "road_diff": 0.09164876490831375
+  },
+  {
+    "slug": "07-highway-fork",
+    "season": "Весна",
+    "ncc": 0.7169681787490845,
+    "road_diff": 0.0904833972454071
+  },
+  {
+    "slug": "07-highway-fork",
+    "season": "Лето",
+    "ncc": 0.5623571872711182,
+    "road_diff": 0.08195149898529053
+  },
+  {
+    "slug": "07-highway-fork",
+    "season": "Осень",
+    "ncc": 0.6352449655532837,
+    "road_diff": 0.09809082001447678
+  },
+  {
+    "slug": "08-aerial-interchange2",
+    "season": "Зима",
+    "ncc": 0.9173533320426941,
+    "road_diff": 0.032784830778837204
+  },
+  {
+    "slug": "08-aerial-interchange2",
+    "season": "Весна",
+    "ncc": 0.8576406240463257,
+    "road_diff": 0.033523764461278915
+  },
+  {
+    "slug": "08-aerial-interchange2",
+    "season": "Лето",
+    "ncc": 0.9263615012168884,
+    "road_diff": 0.03273111954331398
+  },
+  {
+    "slug": "08-aerial-interchange2",
+    "season": "Осень",
+    "ncc": 0.8940956592559814,
+    "road_diff": 0.03715983033180237
+  },
+  {
+    "slug": "09-bridge-river",
+    "season": "Зима",
+    "ncc": 0.8410432934761047,
+    "road_diff": 0.10604817420244217
+  },
+  {
+    "slug": "09-bridge-river",
+    "season": "Весна",
+    "ncc": 0.7509273290634155,
+    "road_diff": 0.08556966483592987
+  },
+  {
+    "slug": "09-bridge-river",
+    "season": "Лето",
+    "ncc": 0.8425926566123962,
+    "road_diff": 0.0693245455622673
+  },
+  {
+    "slug": "09-bridge-river",
+    "season": "Осень",
+    "ncc": 0.8719110488891602,
+    "road_diff": 0.07512695342302322
+  },
+  {
+    "slug": "10-bridge-floodplain",
+    "season": "Зима",
+    "ncc": 0.7265633940696716,
+    "road_diff": 0.3232731223106384
+  },
+  {
+    "slug": "10-bridge-floodplain",
+    "season": "Весна",
+    "ncc": 0.07995045185089111,
+    "road_diff": 0.2804264426231384
+  },
+  {
+    "slug": "10-bridge-floodplain",
+    "season": "Лето",
+    "ncc": 0.81637042760849,
+    "road_diff": 0.2508561313152313
+  },
+  {
+    "slug": "10-bridge-floodplain",
+    "season": "Осень",
+    "ncc": 0.6738735437393188,
+    "road_diff": 0.26568034291267395
+  },
+  {
+    "slug": "11-aerial-autumn-forest",
+    "season": "Зима",
+    "ncc": 0.6935754418373108,
+    "road_diff": 0.1912386119365692
+  },
+  {
+    "slug": "11-aerial-autumn-forest",
+    "season": "Весна",
+    "ncc": 0.7073695063591003,
+    "road_diff": 0.11757323890924454
+  },
+  {
+    "slug": "11-aerial-autumn-forest",
+    "season": "Лето",
+    "ncc": 0.6716689467430115,
+    "road_diff": 0.09975911676883698
+  },
+  {
+    "slug": "11-aerial-autumn-forest",
+    "season": "Осень",
+    "ncc": 0.6567437052726746,
+    "road_diff": 0.0986328125
+  },
+  {
+    "slug": "13-highway-goldenhour",
+    "season": "Зима",
+    "ncc": 0.7529017329216003,
+    "road_diff": 0.053105469793081284
+  },
+  {
+    "slug": "13-highway-goldenhour",
+    "season": "Весна",
+    "ncc": 0.8129928708076477,
+    "road_diff": 0.03184244781732559
+  },
+  {
+    "slug": "13-highway-goldenhour",
+    "season": "Лето",
+    "ncc": 0.6894707679748535,
+    "road_diff": 0.03687988221645355
+  },
+  {
+    "slug": "13-highway-goldenhour",
+    "season": "Осень",
+    "ncc": 0.6604644656181335,
+    "road_diff": 0.05094726383686066
+  },
+  {
+    "slug": "14-highway-forest-curve",
+    "season": "Зима",
+    "ncc": 0.4324716329574585,
+    "road_diff": 0.08659342676401138
+  },
+  {
+    "slug": "14-highway-forest-curve",
+    "season": "Весна",
+    "ncc": 0.6565755605697632,
+    "road_diff": 0.4914485812187195
+  },
+  {
+    "slug": "14-highway-forest-curve",
+    "season": "Лето",
+    "ncc": 0.6953828930854797,
+    "road_diff": 0.0675862655043602
+  },
+  {
+    "slug": "14-highway-forest-curve",
+    "season": "Осень",
+    "ncc": 0.6994000673294067,
+    "road_diff": 0.06459147483110428
+  },
+  {
+    "slug": "15-aerial-fields",
+    "season": "Зима",
+    "ncc": 0.48485511541366577,
+    "road_diff": 0.26052409410476685
+  },
+  {
+    "slug": "15-aerial-fields",
+    "season": "Весна",
+    "ncc": 0.696670413017273,
+    "road_diff": 0.23190754652023315
+  },
+  {
+    "slug": "15-aerial-fields",
+    "season": "Лето",
+    "ncc": 0.5050739645957947,
+    "road_diff": 0.25824543833732605
+  },
+  {
+    "slug": "15-aerial-fields",
+    "season": "Осень",
+    "ncc": 0.45310091972351074,
+    "road_diff": 0.2494775354862213
+  }
+]
