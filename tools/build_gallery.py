@@ -7,6 +7,9 @@
 """
 import json
 import os
+import time
+
+CACHE_BUST = str(int(time.time()))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "seasons_output")
@@ -27,8 +30,8 @@ for p in data["photos"]:
         if os.path.exists(os.path.join(OUT, folder, p["slug"] + ".jpg")):
             done += 1
             cells.append(
-                f'<figure class="cell"><a href="{rel}" target="_blank">'
-                f'<img loading="lazy" src="{rel}" alt="{p["title"]} — {s["ru"]}"></a>'
+                f'<figure class="cell"><a href="{rel}?v={CACHE_BUST}" target="_blank">'
+                f'<img loading="lazy" src="{rel}?v={CACHE_BUST}" alt="{p["title"]} — {s["ru"]}"></a>'
                 f'<figcaption>{s["emoji"]} {s["ru"]}</figcaption></figure>')
         else:
             cells.append(

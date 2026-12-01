@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Галерея акварельного набора watercolor_out: 4 колонки (сезоны), прогресс N/56."""
-import os, glob
+import os, glob, time
+CACHE_BUST = str(int(time.time()))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "watercolor_out")
@@ -18,7 +19,9 @@ ids = [i for i in IDS]
 
 cards = []
 for sl in ids:
-    slug = next((f for f in slugs if f.startswith(sl + "-")), None)
+    slug = sl + ".jpg"
+    if slug not in slugs:
+        continue
     if not slug:
         continue
     cells = []
@@ -26,7 +29,7 @@ for sl in ids:
         f = os.path.join(OUT, s, slug)
         rel = s + "/" + slug
         if os.path.exists(f):
-            cells.append(f'<a class="cell" href="{rel}" target="_blank"><img src="{rel}" alt="{s}" loading="lazy"></a>')
+            cells.append(f'<a class="cell" href="{rel}?v={CACHE_BUST}" target="_blank"><img src="{rel}?v={CACHE_BUST}" alt="{s}" loading="lazy"></a>')
         else:
             cells.append('<div class="cell empty">в работе</div>')
     cards.append(f'<section class="row"><h2>{slug}</h2><div class="grid">{"".join(cells)}</div></section>')
@@ -52,7 +55,8 @@ html = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8">
 </style></head><body>
 <header><h1>Акварель — классическая английская техника</h1>
 <p class="sub">16 объектов × 4 сезона. Колонки: Зима · Весна · Лето · Осень</p>
-<span class="badge">Готово: {have} из {TOTAL}</span></header>
+<span class="badge">Готово: {have} из {TOTAL}</span>
+<a class="badge" style="background:#221a2e;border-color:#5b4478;color:#d7c2ff" href="https://github.com/salievserge-design/seasons/blob/arena/2833b36f-seasons/downloads/akvarel/">📦 Скачать архивы (по сезонам)</a></header>
 <main>{"".join(cards)}</main></body></html>'''
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
 print(f"watercolor_out/index.html: готово {have}/{TOTAL}")
