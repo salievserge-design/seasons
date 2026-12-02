@@ -118,6 +118,18 @@
       "source": "Корсаков.jpg",
       "title": "Морской порт Корсаков",
       "note": "аэросъёмка порта и города, Сахалин"
+    },
+    {
+      "slug": "19-bridge-river-pan",
+      "source": "uploads/19-bridge-river-pan.jpg",
+      "title": "Мост через реку · вдоль полотна",
+      "note": "новое фото из папки uploads"
+    },
+    {
+      "slug": "20-bridge-river-side",
+      "source": "uploads/20-bridge-river-side.jpg",
+      "title": "Мост через реку · сбоку через воду",
+      "note": "новое фото из папки uploads"
     }
   ]
 }
