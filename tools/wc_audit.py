@@ -7,7 +7,7 @@ IDS = ["01-overpass","02-aerial-interchange","03-aerial-junction","04-aerial-clo
        "05-overpass-slopes","06-highway-curve","07-highway-fork","08-aerial-interchange2",
        "09-bridge-river","10-bridge-floodplain","11-aerial-autumn-forest",
        "13-highway-goldenhour","14-highway-forest-curve","15-aerial-fields",
-       "16-highway-night-lights","17-voronezh-arch","18-korsakov-port","19-bridge-river-pan","20-bridge-river-side","21-highway-voronezh-region"]
+       "16-highway-night-lights","17-voronezh-arch","18-korsakov-port","19-bridge-river-pan","20-bridge-river-side","21-highway-voronezh-region","22-bridge-sosna-river"]
 SEASONS = ["Зима","Весна","Лето","Осень"]
 
 missing, rows = [], []
